@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ef">
+    <title>Kinfolk — your family, connected</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tree.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" data-i18n-aria="brandHome" aria-label="Kinfolk home">
+        <span class="brand-mark" aria-hidden="true">k</span>
+        <span>kinfolk</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="save-status"><span class="status-dot"></span> Saved on this device</span>
+        <details class="menu" id="data-menu">
+          <summary class="button button-quiet">Export / Import ▾</summary>
+          <div class="menu-panel">
+            <button type="button" id="export-excel-button"><strong>Export to Excel</strong><small>Your tree with a step-by-step guide sheet</small></button>
+            <button type="button" id="template-button"><strong>Download Excel template</strong><small>Blank sheets with an example to follow</small></button>
+            <label for="import-excel-file"><strong>Import from Excel</strong><small>Replaces the tree with your .xlsx file</small></label>
+            <hr>
+            <button type="button" id="export-button"><strong>Backup (JSON)</strong><small>Includes photos</small></button>
+            <label for="import-file"><strong>Restore backup (JSON)</strong><small>Replaces the tree with a backup</small></label>
+          </div>
+        </details>
+        <input id="import-excel-file" class="visually-hidden" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        <input id="import-file" class="visually-hidden" type="file" accept="application/json,.json">
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">YOUR FAMILY, CONNECTED</p>
+          <h1>Every branch has a story.</h1>
+          <p class="intro-copy">Gather the people, moments, and connections that make your family yours.</p>
+        </div>
+        <button class="button button-primary" id="add-person-button" type="button">
+          <span aria-hidden="true">＋</span> Add a person
+        </button>
+      </section>
+
+      <section class="workspace" aria-label="Family tree workspace">
+        <div class="workspace-head">
+          <div>
+            <h2>Your family tree</h2>
+            <p id="tree-count">Your family story starts here.</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Choose how to show the family">
+            <button type="button" data-view="tree" aria-pressed="true">Tree</button>
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <div id="tree" class="tree">
+          <div class="empty-state">
+            <div class="empty-art" aria-hidden="true"><span>✳</span><span>✦</span><span>✳</span></div>
+            <h3>Every family starts with a story</h3>
+            <p>Add someone to begin your tree. You can connect relatives and add photos, birthdays, and notes anytime.</p>
+            <button class="button button-primary" type="button" data-action="add-first">Add the first person</button>
+          </div>
+        </div>
+        <div class="tree-footer">
+          <span><span class="privacy-icon" aria-hidden="true">▣</span> Your family details stay in this browser.</span>
+          <button type="button" class="text-button" id="clear-button">Clear this tree</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="person-dialog" class="dialog">
+      <form id="person-form" class="dialog-form">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">FAMILY MEMBER</p>
+            <h2 id="person-dialog-title">Add a person</h2>
+          </div>
+          <button class="icon-button" type="button" data-close="person-dialog" aria-label="Close">×</button>
+        </div>
+        <input id="person-id" type="hidden">
+        <label class="photo-picker" for="person-photo">
+          <span class="photo-preview" id="photo-preview"><span aria-hidden="true">＋</span></span>
+          <span><strong>Add a photo</strong><small>Choose an image from your device</small></span>
+          <input id="person-photo" type="file" accept="image/*">
+        </label>
+        <div class="form-grid">
+          <label class="field field-wide">Full name <span class="required">*</span>
+            <input id="person-name" name="name" type="text" autocomplete="name" placeholder="e.g. Maya Chen" required maxlength="100">
+          </label>
+          <label class="field">Date of birth
+            <input id="person-dob" name="dob" type="date">
+          </label>
+          <label class="field">Date of passing <span class="optional">(if applicable)</span>
+            <input id="person-dod" name="dod" type="date">
+          </label>
+          <label class="field field-wide">A little about them
+            <textarea id="person-notes" name="notes" rows="3" placeholder="A favorite memory, what they do, or anything you want to remember..." maxlength="1000"></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close="person-dialog">Cancel</button>
+          <button class="button button-primary" type="submit">Save person</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="relationship-dialog" class="dialog">
+      <form id="relationship-form" class="dialog-form">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">MAKE A CONNECTION</p>
+            <h2>Explain their relationship</h2>
+          </div>
+          <button class="icon-button" type="button" data-close="relationship-dialog" aria-label="Close">×</button>
+        </div>
+        <p class="dialog-copy">Choose two people and describe how the first is related to the second.</p>
+        <label class="field">This person
+          <select id="relationship-from" required></select>
+        </label>
+        <label class="field">Is the
+          <select id="relationship-type" required>
+            <option value="parent">parent</option>
+            <option value="child">child</option>
+            <option value="spouse">spouse / partner</option>
+            <option value="sibling">sibling</option>
+            <option value="grandparent">grandparent</option>
+            <option value="grandchild">grandchild</option>
+            <option value="aunt / uncle">aunt / uncle</option>
+            <option value="niece / nephew">niece / nephew</option>
+            <option value="cousin">cousin</option>
+            <option value="other relative">other relative</option>
+          </select>
+        </label>
+        <label class="field">Of this person
+          <select id="relationship-to" required></select>
+        </label>
+        <div class="relationship-preview" id="relationship-preview" aria-live="polite"></div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" type="button" data-close="relationship-dialog">Cancel</button>
+          <button class="button button-primary" type="submit">Save relationship</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="xlsx-lite.js"></script>
+    <script src="i18n.js"></script>
+    <script src="excel.js"></script>
+    <script src="tree.js"></script>
+    <script src="app.js"></script>
+    <script src="pdf-export.js"></script>
+	<script src="marriage-dates.js"></script>
+  </body>
+</html>
